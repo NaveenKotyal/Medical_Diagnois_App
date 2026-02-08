@@ -1,0 +1,20 @@
+# Core Framework
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# LangChain & LLM
+langchain>=0.1.0
+langchain-huggingface>=0.0.1
+langchain-core>=0.1.0
+
+# HTTP & Web Scraping
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# Development (optional)
+# python-multipart>=0.0.6  # For file uploads if needed

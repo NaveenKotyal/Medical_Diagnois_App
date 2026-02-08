@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CliniSight AI - AI-powered medical diagnosis assistant that analyzes symptoms and provides preliminary health assessments">
+    <meta name="keywords" content="medical diagnosis, AI health, symptom checker, health assistant">
+    <title>CliniSight AI | Medical Diagnosis Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-gradient-1"></div>
+        <div class="bg-gradient-2"></div>
+        <div class="bg-gradient-3"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 4C13 4 4 13 4 24s9 20 20 20 20-9 20-20S35 4 24 4z" fill="url(#logo-gradient)"/>
+                        <path d="M24 12v24M12 24h24" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="24" cy="24" r="6" fill="white" opacity="0.3"/>
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="4" y1="4" x2="44" y2="44">
+                                <stop offset="0%" stop-color="#00D9FF"/>
+                                <stop offset="50%" stop-color="#6366F1"/>
+                                <stop offset="100%" stop-color="#8B5CF6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>CliniSight<span class="ai-badge">AI</span></h1>
+                    <p class="tagline">Intelligent Medical Diagnosis Assistant</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="hero-badge">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M8 1l2 5h5l-4 3.5 1.5 5L8 11.5 3.5 14.5l1.5-5L1 6h5l2-5z" fill="currentColor"/>
+                    </svg>
+                    AI-Powered Health Insights
+                </div>
+                <h2 class="hero-title">
+                    Describe your symptoms,<br>
+                    <span class="gradient-text">Get intelligent insights</span>
+                </h2>
+                <p class="hero-description">
+                    Our advanced AI analyzes your symptoms and provides preliminary assessments 
+                    backed by the latest medical research from PubMed.
+                </p>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-card glass-card">
+                    <div class="input-header">
+                        <div class="input-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Symptom Description</h3>
+                            <p>Describe how you're feeling in your own words</p>
+                        </div>
+                    </div>
+                    
+                    <div class="textarea-wrapper">
+                        <textarea 
+                            id="symptom-input" 
+                            placeholder="Example: I've been experiencing a persistent headache for the past two days, along with mild fever and fatigue. The pain is mostly on the right side of my head..."
+                            rows="5"
+                        ></textarea>
+                        <div class="textarea-footer">
+                            <span class="char-count"><span id="char-count">0</span>/2000</span>
+                            <div class="quick-symptoms">
+                                <span class="quick-label">Quick add:</span>
+                                <button class="symptom-chip" data-symptom="headache">Headache</button>
+                                <button class="symptom-chip" data-symptom="fever">Fever</button>
+                                <button class="symptom-chip" data-symptom="fatigue">Fatigue</button>
+                                <button class="symptom-chip" data-symptom="cough">Cough</button>
+                                <button class="symptom-chip" data-symptom="nausea">Nausea</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="analyze-btn" id="analyze-btn">
+                        <span class="btn-content">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2a8 8 0 100 16 8 8 0 000-16z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M10 6v4l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            Analyze Symptoms
+                        </span>
+                        <span class="btn-loading">
+                            <div class="spinner"></div>
+                            Analyzing...
+                        </span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="results-section" style="display: none;">
+                <!-- Detected Symptoms -->
+                <div class="result-card glass-card" id="symptoms-card">
+                    <div class="card-header">
+                        <div class="card-icon symptoms-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Detected Symptoms</h3>
+                            <p>Symptoms identified from your description</p>
+                        </div>
+                    </div>
+                    <div class="symptoms-list" id="symptoms-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- AI Diagnosis -->
+                <div class="result-card glass-card" id="diagnosis-card">
+                    <div class="card-header">
+                        <div class="card-icon diagnosis-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>AI Diagnosis</h3>
+                            <p>Preliminary assessment based on symptoms</p>
+                        </div>
+                        <span class="ai-powered-badge">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <path d="M7 1L8.5 4.5H12L9.25 6.75L10.5 10.5L7 8L3.5 10.5L4.75 6.75L2 4.5H5.5L7 1Z" fill="currentColor"/>
+                            </svg>
+                            AI Powered
+                        </span>
+                    </div>
+                    <div class="diagnosis-content" id="diagnosis-content">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Research Summary -->
+                <div class="result-card glass-card" id="summary-card">
+                    <div class="card-header">
+                        <div class="card-icon summary-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Research Summary</h3>
+                            <p>Insights from PubMed research articles</p>
+                        </div>
+                    </div>
+                    <div class="summary-content" id="summary-content">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- PubMed Articles -->
+                <div class="result-card glass-card" id="articles-card">
+                    <div class="card-header">
+                        <div class="card-icon articles-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Related Research</h3>
+                            <p>Published medical articles from PubMed</p>
+                        </div>
+                    </div>
+                    <div class="articles-list" id="articles-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="disclaimer-card">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM10 6v4m0 4h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p>
+                        <strong>Important Disclaimer:</strong> This is an AI-assisted preliminary assessment tool. 
+                        The information provided is not a substitute for professional medical advice, diagnosis, or treatment. 
+                        Always seek the advice of your physician or other qualified health provider with any questions 
+                        you may have regarding a medical condition.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2024 CliniSight AI. Built with ❤️ for better health insights.</p>
+                <div class="footer-links">
+                    <a href="/docs" target="_blank">API Docs</a>
+                    <span class="divider">•</span>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank">PubMed</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
